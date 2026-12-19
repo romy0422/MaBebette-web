@@ -26,9 +26,33 @@
       }
     </style>
   <style id="mabebete-partner-nav">
-body{margin:0} #partner-nav{height:44px;display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 10px;background:#3d0068;color:white;font:700 13px system-ui,sans-serif}
-#partner-nav a{color:white;text-decoration:none;padding:7px 12px;border-radius:20px;white-space:nowrap} #partner-nav a.primary-nav{background:#c4ff00;color:#3d0068} #partner-nav a[hidden]{display:none!important} #partner-nav a:focus-visible{outline:2px solid white;outline-offset:2px}
-#root{height:calc(100% - 44px);flex:none}
+:root{--partner-nav-height:56px}
+body{margin:0}
+#partner-nav{height:var(--partner-nav-height);box-sizing:border-box;display:flex;align-items:center;background:#faf7fc;border-bottom:1px solid #e8def0;color:#260a38;font:700 13px system-ui,sans-serif}
+#partner-nav-inner{width:100%;max-width:1520px;margin:0 auto;padding:6px 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px}
+#partner-nav .partner-heading{display:none}
+#partner-nav .partner-actions{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+#partner-nav a{min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.15;text-decoration:none;padding:9px 13px;border-radius:12px;font-weight:800;text-align:center}
+#partner-nav .find-pro{background:#7800c5;color:#fff}
+#partner-nav .business-pro{background:#f0e3fc;color:#3d0068;border:1px solid #e8def0}
+#partner-nav .admin-pro{background:#c4ff00;color:#3d0068}
+#partner-nav a:hover{filter:brightness(.96)}
+#partner-nav a:focus-visible{outline:2px solid #7800c5;outline-offset:3px}
+#partner-nav a[hidden]{display:none!important}
+#partner-nav .desktop-label{display:none}
+#root{height:calc(100% - var(--partner-nav-height));flex:none;min-height:0}
+@media(min-width:1100px){
+  :root{--partner-nav-height:80px}
+  #partner-nav-inner{justify-content:space-between;padding:10px 24px;gap:20px}
+  #partner-nav .partner-heading{display:block;min-width:0}
+  #partner-nav .partner-heading strong{display:block;font-size:18px;font-weight:900;line-height:1.2;color:#3d0068}
+  #partner-nav .partner-heading small{display:block;margin-top:5px;font-size:13px;font-weight:500;color:#755e84}
+  #partner-nav .partner-actions{gap:12px;flex-shrink:0}
+  #partner-nav a{padding:12px 18px;font-size:14px;min-height:45px}
+  #partner-nav .desktop-label{display:inline}
+  #partner-nav .mobile-label{display:none}
+}
+@media(max-width:355px){#partner-nav-inner{padding:5px 6px}#partner-nav .partner-actions{gap:5px}#partner-nav a{padding:9px 9px;font-size:12px}}
 </style></head>
 
   <body>
@@ -37,7 +61,19 @@ body{margin:0} #partner-nav{height:44px;display:flex;align-items:center;justify-
       Active JavaScript pour utiliser MaBebete.
     </noscript>
     <!-- The root element for your Expo app. -->
-    <nav id="partner-nav" aria-label="Professionnels"><a href="./pro.html">Annuaire partenaires</a><a class="primary-nav" id="partner-account-link" href="./pro.html?view=account">Compte professionnel</a><a class="primary-nav" id="partner-admin-link" href="./pro.html?view=admin" hidden>Valider les fiches pro</a></nav>
+    <nav id="partner-nav" aria-label="Professionnels animaliers">
+      <div id="partner-nav-inner">
+        <div class="partner-heading">
+          <strong id="partner-nav-title">Professionnels animaliers</strong>
+          <small id="partner-nav-description">Vétérinaires, animaleries, toiletteurs et autres services pour vos animaux.</small>
+        </div>
+        <div class="partner-actions">
+          <a class="find-pro" href="./pro.html" aria-label="Trouver un professionnel animalier"><span class="desktop-label">Trouver un professionnel animalier</span><span class="mobile-label">Trouver un pro animalier</span></a>
+          <a class="business-pro" id="partner-account-link" href="./pro.html?view=account" aria-label="Créer ou gérer mon compte professionnel"><span class="desktop-label">Créer ou gérer ma fiche pro</span><span class="mobile-label">Espace pro</span></a>
+          <a class="admin-pro" id="partner-admin-link" href="./pro.html?view=admin" hidden>Valider les fiches pro</a>
+        </div>
+      </div>
+    </nav>
     <div id="root"></div>
   <script>
     // Keep the tested mobile bundle isolated from the computer interface.
@@ -56,7 +92,7 @@ body{margin:0} #partner-nav{height:44px;display:flex;align-items:center;justify-
       load(desktop ? './app-legal-desktop.js' : './app-legal-mobile.js', desktop ? './app-google-desktop.js' : './app-google-mobile.js');
     })();
   </script>
-<script src="./pro-admin-nav.js?v=2" defer></script>
+<script src="./pro-admin-nav.js?v=3" defer></script>
 </body>
 </html>
 

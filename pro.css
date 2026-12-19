@@ -43,3 +43,49 @@ details summary{cursor:pointer;font-weight:750;color:var(--deep)}
  .statusline{border-radius:12px;padding:10px 12px}
  .review-card>.row{align-items:flex-start;gap:7px}
 }
+
+/* Search for an animal-care professional: separate member search from business account. */
+body[data-page="directory"] .hero{padding-top:23px;padding-bottom:30px}
+body[data-page="directory"] .hero h1{max-width:820px}
+body[data-page="directory"] .hero p{font-size:16px;line-height:1.5;letter-spacing:normal;color:white;font-weight:400}
+.directory-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.directory-sidebar{display:grid;gap:14px;min-width:0}
+.directory-sidebar>.card{margin:0}
+.directory-filter h2{font-size:21px;margin-bottom:17px}
+.directory-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:1px}
+.search-actions{display:flex;gap:9px;flex-wrap:wrap}
+.search-actions>button{flex:1}
+.pro-callout{background:#f6edff;border-color:#e4d6ef}
+.pro-callout h3{color:var(--deep);font-size:17px}
+.pro-callout .btn,.pro-callout button{width:100%;background:white}
+.results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.results-heading h2{font-size:25px;margin-bottom:5px}
+.results-heading p{margin:0}
+.directory-results{min-width:0}
+.directory-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.directory-cards>.empty{grid-column:1/-1;text-align:left;padding:30px 22px}
+.professional-card{display:flex;flex-direction:column;align-items:flex-start;height:100%}
+.professional-card button{margin-top:auto;max-width:100%}
+.professional-card>.row{width:100%;flex-wrap:nowrap;align-items:flex-start}
+.professional-card>.row>div:last-child{min-width:0;overflow-wrap:anywhere}
+@media(min-width:900px){
+ .directory-layout{grid-template-columns:300px minmax(0,1fr);gap:24px}
+ .directory-cards{gap:18px}
+ .directory-filter{padding:19px}
+ .search-actions>button{flex:1 1 100%}
+ .directory-results{padding-top:4px}
+}
+@media(max-width:899px){
+ .directory-sidebar{display:contents}
+ .directory-filter{grid-row:1}
+ .directory-results{grid-row:2}
+ .pro-callout{grid-row:3}
+}
+@media(min-width:640px) and (max-width:899px){.directory-fields{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:600px){
+ body[data-page="directory"] .hero{padding:17px 15px 20px}
+ body[data-page="directory"] .hero h1{font-size:28px;letter-spacing:-.8px}
+ body[data-page="directory"] .hero p{font-size:14px}
+ .results-heading h2{font-size:22px}
+ .directory-filter h2{font-size:19px}
+}

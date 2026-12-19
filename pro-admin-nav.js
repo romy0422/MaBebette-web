@@ -5,6 +5,8 @@
   const root=document.getElementById('root');
   const account=document.getElementById('partner-account-link');
   const admin=document.getElementById('partner-admin-link');
+  const heading=document.getElementById('partner-nav-title');
+  const description=document.getElementById('partner-nav-description');
   if(!root||!account||!admin)return;
   let queued=false;
   function refresh(){
@@ -13,6 +15,8 @@
     const inAdministration=controls.some(label=>/^Retour\s+à\s+MaBebett?e$/i.test(label))&&controls.some(label=>/^Déconnexion$/i.test(label));
     admin.hidden=!inAdministration;
     account.hidden=inAdministration;
+    if(heading)heading.textContent=inAdministration?'Gestion des professionnels':'Professionnels animaliers';
+    if(description)description.textContent=inAdministration?'Examinez et validez les fiches professionnelles.':'Vétérinaires, animaleries, toiletteurs et autres services pour vos animaux.';
   }
   const observer=new MutationObserver(()=>{
     if(queued)return;
