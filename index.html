@@ -34,6 +34,22 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="./app-desktop.js" defer></script>
+  <script>
+    // Keep the tested mobile bundle isolated from the computer interface.
+    (function () {
+      var desktop = window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
+      function load(file, fallback) {
+        var script = document.createElement('script');
+        script.src = file;
+        script.async = false;
+        script.onerror = function () {
+          if (fallback) load(fallback);
+          else document.getElementById('root').textContent = 'Chargement impossible. Actualise la page.';
+        };
+        document.body.appendChild(script);
+      }
+      load(desktop ? './app-desktop.js' : './app-compact.js', desktop ? './app-compact.js' : null);
+    })();
+  </script>
 </body>
 </html>
