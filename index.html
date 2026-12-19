@@ -16,6 +16,8 @@
       body {
         overflow: hidden;
       }
+      /* Adapt to the visible mobile browser viewport. */
+      @supports (height: 100dvh) { html, body { height: 100dvh; } }
       /* These styles make the root element full-height */
       #root {
         display: flex;
@@ -32,6 +34,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="./app-event-photos.js" defer></script>
+  <script src="./app-compact.js" defer></script>
 </body>
 </html>
