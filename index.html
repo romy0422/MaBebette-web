@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-hNYwvOMTmsAgyUGwipvJIfCC6BiPv6jGTOeL/zGum0k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-yEawjUflyBf7I1mFeXhmpjsft+eYBctPJesa7sUHBd8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>MaBebete — Bêta</title>
@@ -54,6 +54,8 @@ body{margin:0}
   #partner-nav .mobile-label{display:none}
 }
 @media(max-width:355px){#partner-nav-inner{padding:5px 6px}#partner-nav .partner-actions{gap:5px}#partner-nav a{padding:9px 9px;font-size:12px}}
+body.mb-member-navigation #partner-nav{display:none!important}
+body.mb-member-navigation #root{height:100%;flex:none}
 </style></head>
 
   <body>
@@ -84,7 +86,7 @@ body{margin:0}
       var desktop = window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
       function load(file, fallback) {
         var script = document.createElement('script');
-        script.src = file + '?v=20261220-large-card-v2';
+        script.src = file + '?v=20261220-pro-nav-v1';
         script.async = false;
         script.onerror = function () {
           if (fallback) load(fallback);
@@ -92,7 +94,7 @@ body{margin:0}
         };
         document.body.appendChild(script);
       }
-      load(desktop ? './app-large-card-fix-desktop.js' : './app-large-card-fix-mobile.js', desktop ? './app-outing-map-desktop.js' : './app-outing-map-mobile.js');
+      load(desktop ? './app-pro-nav-desktop.js' : './app-pro-nav-mobile.js', desktop ? './app-large-card-fix-desktop.js' : './app-large-card-fix-mobile.js');
     })();
   </script>
 <script src="./pro-admin-nav.js?v=3" defer></script>
