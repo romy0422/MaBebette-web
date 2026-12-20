@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "MaBebete",
+  "short_name": "MaBebete",
+  "description": "Des amitiés qui font du bien, entre propriétaires d’animaux.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7FC",
+  "theme_color": "#3D0068",
+  "icons": [
+    {"src":"./mb-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./mb-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

@@ -2,10 +2,14 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-CMgxY+/s0Z23aCmyW8voASnXev7vPcbWUlUVomxjFts='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-HotPRkClbGibdZZgakONhFhz8vmoBO6ffuDAkqYwNnw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>MaBebete — Bêta</title>
+    <meta name="theme-color" content="#3D0068">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./mb-icon-192.png">
+    <script src="./mb-pwa.js?v=1" defer></script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -86,7 +90,7 @@ body.mb-member-navigation #root{height:100%;flex:none}
       var desktop = window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
       function load(file, fallback) {
         var script = document.createElement('script');
-        script.src = file + '?v=20261220-enhancements-v1';
+        script.src = file + '?v=20261220-next-v1';
         script.async = false;
         script.onerror = function () {
           if (fallback) load(fallback);
@@ -94,7 +98,7 @@ body.mb-member-navigation #root{height:100%;flex:none}
         };
         document.body.appendChild(script);
       }
-      load(desktop ? './app-enhancements-desktop.js' : './app-enhancements-mobile.js', desktop ? './app-rail-order-desktop.js' : './app-paw-mobile.js');
+      load(desktop ? './app-next-desktop.js' : './app-next-mobile.js', desktop ? './app-enhancements-desktop.js' : './app-enhancements-mobile.js');
     })();
   </script>
 <script src="./pro-admin-nav.js?v=3" defer></script>
