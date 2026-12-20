@@ -82,7 +82,7 @@ body{margin:0}
       var desktop = window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
       function load(file, fallback) {
         var script = document.createElement('script');
-        script.src = file + '?v=20261220-communaute-v2';
+        script.src = file + '?v=20261220-badge-v1';
         script.async = false;
         script.onerror = function () {
           if (fallback) load(fallback);
@@ -90,7 +90,7 @@ body{margin:0}
         };
         document.body.appendChild(script);
       }
-      load(desktop ? './app-community-desktop.js' : './app-community-mobile.js', desktop ? './app-captcha-desktop.js' : './app-captcha-mobile.js');
+      load(desktop ? './app-badge-desktop.js' : './app-badge-mobile.js', desktop ? './app-community-desktop.js' : './app-community-mobile.js');
     })();
   </script>
 <script src="./pro-admin-nav.js?v=3" defer></script>
