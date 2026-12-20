@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-U1VgKALjPmQ/QOthf5Oe/ML0/7uWH6GZy/MSKurEX4w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-Y60yJmcywHxfwfyMlIFJdAtlE3MNXegvRP1CY1RhxZA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com; font-src 'self' data:; connect-src 'self' https://wxiaycytjmygaxhqugty.supabase.co wss://wxiaycytjmygaxhqugty.supabase.co https://challenges.cloudflare.com https://geo.api.gouv.fr; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>MaBebete — Bêta</title>
@@ -90,7 +90,7 @@ body.mb-member-navigation #root{height:100%;flex:none}
       var desktop = window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
       function load(file, fallback) {
         var script = document.createElement('script');
-        script.src = file + '?v=20261220-chat-fix-v1';
+        script.src = file + '?v=20261220-contest-admin-v1';
         script.async = false;
         script.onerror = function () {
           if (fallback) load(fallback);
@@ -98,7 +98,7 @@ body.mb-member-navigation #root{height:100%;flex:none}
         };
         document.body.appendChild(script);
       }
-      load(desktop ? './app-chat-fix-desktop.js' : './app-chat-fix-mobile.js', desktop ? './app-distance-desktop.js' : './app-distance-mobile.js');
+      load(desktop ? './app-contest-admin-desktop.js' : './app-contest-admin-mobile.js', desktop ? './app-chat-fix-desktop.js' : './app-chat-fix-mobile.js');
     })();
   </script>
 <script src="./pro-admin-nav.js?v=3" defer></script>
