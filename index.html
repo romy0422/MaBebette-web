@@ -59,11 +59,27 @@ body{margin:0}
 body.mb-member-navigation #partner-nav{display:none!important}
 body.mb-member-navigation #root{height:100%;flex:none}
 @media (prefers-reduced-motion:no-preference){#root [role=button]{transition:background-color .16s ease,box-shadow .16s ease,opacity .16s ease}#root [role=button]:focus-visible{outline:2px solid #7800c5;outline-offset:3px}}
+</style><style id="mb-splash-style">.mb-splash{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;min-height:220px;width:100%;padding:28px 20px;color:white;background:radial-gradient(ellipse at 24% 16%,#9434d966,transparent 58%),linear-gradient(145deg,#320052 0%,#7200b3 52%,#cf00a8 100%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;border-radius:22px}
+.mb-splash--full{position:fixed;inset:0;z-index:9999;min-height:0;width:100%;height:100%;border-radius:0;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.mb-splash::before,.mb-splash::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(240px,55vw,680px);aspect-ratio:1;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff06}
+.mb-splash::before{top:-42%;right:-18%}.mb-splash::after{bottom:-54%;left:-15%}
+.mb-splash-content{display:flex;flex-direction:column;align-items:center;max-width:100%;gap:10px}
+.mb-splash-logo{display:block;width:76px;height:76px;object-fit:contain;border-radius:22px;background:#fff;box-shadow:0 12px 26px #26003e40}
+.mb-splash--full .mb-splash-logo{width:112px;height:112px;border-radius:30px;box-shadow:0 20px 50px #26003e55,0 0 0 7px #ffffff1a;margin-bottom:8px}
+.mb-splash-brand{font-size:26px;font-weight:850;line-height:1.05;letter-spacing:-.045em}.mb-splash-brand span{color:#c4ff00}
+.mb-splash--full .mb-splash-brand{font-size:clamp(36px,8vw,52px)}
+.mb-splash-tagline{font-size:clamp(14px,3.8vw,18px);font-weight:500;line-height:1.4;color:#fff;max-width:260px}
+.mb-splash-track{position:relative;width:104px;height:4px;overflow:hidden;border-radius:99px;background:#ffffff36;margin-top:8px}
+.mb-splash--full .mb-splash-track{width:136px;margin-top:22px}
+.mb-splash-track span{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:99px;background:#c4ff00;animation:mb-loading-slide 1.35s ease-in-out infinite alternate}
+.mb-splash-label{font-size:12px;font-weight:500;line-height:1.4;color:#fff;opacity:.9}.mb-splash--full .mb-splash-label{font-size:13px}
+@keyframes mb-loading-slide{from{transform:translateX(0)}to{transform:translateX(138%)}}
+@media(prefers-reduced-motion:reduce){.mb-splash-track span{animation:none;left:29%}}
 </style></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript>
+    <noscript><style>#mb-initial-loading{display:none}</style>
       Active JavaScript pour utiliser MaBebete.
     </noscript>
     <!-- The root element for your Expo app. -->
@@ -80,10 +96,14 @@ body.mb-member-navigation #root{height:100%;flex:none}
         </div>
       </div>
     </nav>
-    <div id="root"></div>
+    <div id="root"><div id="mb-initial-loading" class="mb-splash mb-splash--full" role="status" aria-live="polite">
+      <div class="mb-splash-content"><img class="mb-splash-logo" src="./mb-icon-192.png" alt="" width="112" height="112">
+      <div class="mb-splash-brand">Ma<span>Bebete</span></div><div class="mb-splash-tagline">Des amitiés qui font du bien.</div>
+      <div class="mb-splash-track" aria-hidden="true"><span></span></div><div class="mb-splash-label">Chargement…</div></div>
+    </div></div>
   <script src="./captcha.js?v=1"></script>
   <script src="./maps-config.js?v=1"></script>
-  <script src="./mb-play-loader.js?v=20261221-polish-1"></script>
+  <script src="./mb-play-loader.js?v=20261221-splash-1"></script>
 <script src="./pro-admin-nav.js?v=3" defer></script>
 </body>
 </html>
