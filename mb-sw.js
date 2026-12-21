@@ -3,7 +3,7 @@ self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
   if(event.request.mode!=='navigate'||new URL(event.request.url).origin!==self.location.origin)return;
-  event.respondWith(fetch(event.request).catch(()=>new Response('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MaBebete hors connexion</title><body style="font:18px system-ui;padding:24px;color:#3D0068;background:#FAF7FC"><h1>MaBebete</h1><p>Tu es hors connexion. Reconnecte-toi puis actualise cette page.</p></body></html>',{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}})));
+  event.respondWith(fetch(event.request,{cache:"no-store"}).catch(()=>new Response('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MaBebete hors connexion</title><body style="font:18px system-ui;padding:24px;color:#3D0068;background:#FAF7FC"><h1>MaBebete</h1><p>Tu es hors connexion. Reconnecte-toi puis actualise cette page.</p></body></html>',{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}})));
 });
 self.addEventListener('notificationclick',event=>{
   event.notification.close();

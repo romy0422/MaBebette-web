@@ -17,6 +17,6 @@
     var icon=document.createElement('link');icon.rel='apple-touch-icon';icon.href='./mb-icon-192.png';document.head.appendChild(icon);
   }
   if('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('./mb-sw.js',{scope:'./'}).catch(function(){});
+    navigator.serviceWorker.register('./mb-sw.js',{scope:'./',updateViaCache:'none'}).catch(function(){});
   }
 })();
