@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mabebete.app",
+      "sha256_cert_fingerprints": [
+        "D5:01:1C:82:2C:53:C2:F4:92:CE:6F:EA:79:6A:DC:65:EB:EA:F3:B1:B5:98:21:CE:C1:4C:F5:9D:AB:45:7D:50"
+      ]
+    }
+  }
+]
